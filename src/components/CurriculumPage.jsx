@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { GraduationCapIcon, OpenBookIcon, CrescentIcon, ShieldCheckIcon, BookCheckIcon, CheckIcon } from './CurriculumIcons.jsx'
+import Emphasis from './Emphasis.jsx'
 
 // NOTE: Teacher entries are sample/placeholder data. Replace each `teacher`
 // block (name, photo, education, experience, subjects) with the real section
@@ -11,7 +12,7 @@ const STAGES = [
     tab: 'KG',
     ageRange: 'Ages 3 – 5',
     blurb:
-      'A gentle, activity-based start built on phonics, numbers, spoken language and good habits.',
+      'A gentle, activity-based start built on **phonics**, **numbers**, **spoken language** and **good habits**.',
     classes: [
       {
         name: 'Play Group (P.G)',
@@ -48,7 +49,7 @@ const STAGES = [
     tab: 'Primary',
     ageRange: 'Class 1 – 5',
     blurb:
-      'Core subjects are built up steadily, with Science, Computer Studies and Social Studies joining from Class 1 onward.',
+      'Core subjects are built up steadily, with **Mathematics**, **Science**, **Computer Studies** and **Social Studies** joining from Class 1 onward.',
     classes: [
       { name: 'Class 1', subjects: ['English', 'Urdu', 'Mathematics', 'Science', 'Islamiyat', 'Computer Studies'] },
       { name: 'Class 2', subjects: ['English', 'Urdu', 'Mathematics', 'Science', 'Islamiyat', 'Computer Studies'] },
@@ -75,7 +76,7 @@ const STAGES = [
     tab: 'Middle',
     ageRange: 'Class 6 – 8',
     blurb:
-      'Science splits into Physics, Chemistry and Biology, alongside Pakistan Studies and continued language study.',
+      'Science splits into **Physics**, **Chemistry** and **Biology**, alongside **Pakistan Studies** and continued language study.',
     classes: [
       { name: 'Class 6', subjects: ['English', 'Urdu', 'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Islamiyat', 'Pakistan Studies', 'Computer Science'] },
       { name: 'Class 7', subjects: ['English', 'Urdu', 'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Islamiyat', 'Pakistan Studies', 'Computer Science'] },
@@ -100,7 +101,7 @@ const STAGES = [
     tab: 'Matric',
     ageRange: 'Class 9 – 10',
     blurb:
-      'Board-aligned Science and General groups preparing students for their Matriculation examinations.',
+      'Board-aligned **Science** and **General** groups preparing students for their Matriculation examinations.',
     classes: [
       { name: 'Class 9', subjects: ['English', 'Urdu', 'Mathematics', 'Physics', 'Chemistry', 'Biology / Computer Science', 'Islamiyat', 'Pakistan Studies'] },
       { name: 'Class 10 (Matriculation)', subjects: ['English', 'Urdu', 'Mathematics', 'Physics', 'Chemistry', 'Biology / Computer Science', 'Islamiyat', 'Pakistan Studies'] },
@@ -227,9 +228,9 @@ export default function CurriculumPage() {
             <h3>{stage.label}</h3>
             <span className="stage-panel__age">{stage.ageRange}</span>
           </div>
-          <p className="stage-panel__blurb">{stage.blurb}</p>
+          <p className="stage-panel__blurb"><Emphasis text={stage.blurb} /></p>
 
-          <div className="teacher-block">
+          <div className="teacher-block" id="teachers">
             <p className="stage-panel__label">Meet the Teacher</p>
             <div className="teacher-profile">
               <div className="teacher-profile__photo">

@@ -1,7 +1,7 @@
 import { CheckIcon } from './CurriculumIcons.jsx'
 
 // NOTE: Static demo data. The parent portal is not wired to any backend yet —
-// the lookup form and month selector below are presentational only.
+// the month selector below is presentational only.
 const STUDENT = {
   name: 'Muhammad Hamza Tariq',
   roll: 'ARQ-2026-0417',
@@ -54,12 +54,6 @@ const LOG = DAYS.map((code, i) => {
   .slice(-8)
   .reverse()
 
-const CLASSES = [
-  'Play Group', 'Nursery', 'Prep',
-  'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5',
-  'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10',
-]
-
 const MONTHS = [
   'April 2026', 'May 2026', 'June 2026', 'July 2026', 'August 2026',
   'September 2026', 'October 2026', 'November 2026', 'December 2026',
@@ -72,9 +66,7 @@ export default function AttendancePage() {
         <p className="eyebrow eyebrow--dark">For Parents</p>
         <h2 className="section-title section-title--dark">Attendance</h2>
         <p className="section-sub">
-          A month-by-month record of your child&apos;s attendance &mdash;
-          present, absent and approved leave days, updated by the class
-          teacher every morning.
+          A month-by-month record of your child&apos;s attendance
         </p>
       </div>
 
@@ -82,23 +74,12 @@ export default function AttendancePage() {
         <div className="parent-notice">
           <span className="parent-notice__dot" aria-hidden="true" />
           <p>
-            <strong>Portal coming soon.</strong> Daily attendance is currently
-            marked in the school register. The month view below is a sample of
-            how parents will see it online.
+            <strong>Portal coming soon.</strong> Each parent will have their
+            separate login
           </p>
         </div>
 
-        <form className="parent-lookup" onSubmit={(e) => e.preventDefault()}>
-          <div className="parent-field">
-            <label htmlFor="att-roll">Roll Number</label>
-            <input id="att-roll" type="text" placeholder="ARQ-2026-0417" autoComplete="off" />
-          </div>
-          <div className="parent-field">
-            <label htmlFor="att-class">Class</label>
-            <select id="att-class" defaultValue="Class 7">
-              {CLASSES.map((c) => <option key={c}>{c}</option>)}
-            </select>
-          </div>
+        <form className="parent-lookup parent-lookup--month" onSubmit={(e) => e.preventDefault()}>
           <div className="parent-field">
             <label htmlFor="att-month">Month</label>
             <select id="att-month" defaultValue="September 2026">

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Sidebar from './components/Sidebar.jsx'
 import Loader from './components/Loader.jsx'
 import Hero from './components/Hero.jsx'
@@ -27,9 +27,22 @@ import WhatsAppButton from './components/WhatsAppButton.jsx'
 export default function App() {
   const [tab, setTab] = useState('home')
   const [selectedCampus, setSelectedCampus] = useState(null)
+  // Optional block id to scroll to once the next page has rendered.
+  const [landOn, setLandOn] = useState(null)
   const [sidebarOpen, setSidebarOpen] = useState(
     () => typeof window === 'undefined' || window.innerWidth > 900
   )
+
+  const navigate = (next, target = null) => {
+    setTab(next)
+    setLandOn(target)
+  }
+
+  useEffect(() => {
+    if (!landOn) return
+    document.getElementById(landOn)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    setLandOn(null)
+  }, [tab, landOn])
 
   const handleApply = (campus) => {
     setSelectedCampus(campus)
@@ -46,7 +59,7 @@ export default function App() {
         <main>
           {tab === 'home' && (
             <>
-              <Hero onNavigate={setTab} />
+              <Hero onNavigate={navigate} />
               <About />
               <ContactCurriculum />
               <CurriculumPreview onNavigate={setTab} />

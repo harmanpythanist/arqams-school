@@ -66,11 +66,12 @@ function Stat({ end, suffix, label, sub }) {
 }
 
 export default function Hero({ onNavigate }) {
-  const go = (tab) => (e) => {
+  // Opens another page; `target` (optional) is the id of a block to land on.
+  const go = (tab, target) => (e) => {
     e.preventDefault()
     if (onNavigate) {
-      onNavigate(tab)
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      onNavigate(tab, target)
+      if (!target) window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }
 
@@ -95,8 +96,10 @@ export default function Hero({ onNavigate }) {
         </div>
 
         <h1 className="hero__title">
-          A school where your child grows in
-          <em> knowledge</em> and <em>character</em>.
+          <span className="hero__title-ur" lang="ur" dir="rtl">
+            علم کے ساتھ کردار کی تعمیر
+          </span>
+          <em className="hero__title-en">The Arqam Schools</em>
         </h1>
 
         <p className="hero__subtitle">
@@ -122,8 +125,11 @@ export default function Hero({ onNavigate }) {
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </a>
-          <a href="#curriculum" className="btn btn--glass btn--lg" onClick={scrollTo('#curriculum')}>
+          <a href="#curriculum" className="btn btn--glass btn--lg" onClick={go('curriculum')}>
             See What We Teach
+          </a>
+          <a href="#teachers" className="btn btn--glass btn--lg" onClick={go('curriculum', 'teachers')}>
+            Meet Our Teachers
           </a>
         </div>
 

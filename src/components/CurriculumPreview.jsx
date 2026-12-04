@@ -1,32 +1,33 @@
 import { GraduationCapIcon, OpenBookIcon, CrescentIcon, BookCheckIcon } from './CurriculumIcons.jsx'
+import Emphasis from './Emphasis.jsx'
 
 const STAGES = [
   {
     label: 'Early Years',
     ageRange: 'Ages 3 – 5',
     blurb:
-      'A gentle, activity-based start built on phonics, numbers, spoken language and good habits — Play Group, Nursery and Prep.',
+      'A gentle, activity-based start built on **phonics**, **numbers**, **spoken language** and **good habits** — Play Group, Nursery and Prep.',
     Icon: OpenBookIcon,
   },
   {
     label: 'Primary',
     ageRange: 'Class 1 – 5',
     blurb:
-      'Core subjects build up steadily, with Science, Computer Studies and Social Studies joining from Class 1 onward.',
+      'Core subjects build up steadily, with **Mathematics**, **Science**, **Computer Studies** and **Social Studies** joining from Class 1 onward.',
     Icon: GraduationCapIcon,
   },
   {
     label: 'Middle',
     ageRange: 'Class 6 – 8',
     blurb:
-      'Science splits into Physics, Chemistry and Biology, alongside Pakistan Studies and continued language study.',
+      'Science splits into **Physics**, **Chemistry** and **Biology**, alongside **Pakistan Studies** and continued language study.',
     Icon: BookCheckIcon,
   },
   {
     label: 'Matriculation',
     ageRange: 'Class 9 – 10',
     blurb:
-      'Board-aligned Science and General groups, preparing students for their BISE Matriculation examinations.',
+      'Board-aligned **Science** and **General** groups, preparing students for their **BISE** Matriculation examinations.',
     Icon: CrescentIcon,
   },
 ]
@@ -55,7 +56,7 @@ export default function CurriculumPreview({ onNavigate }) {
               {s.label}
               <span className="stage-card__age">{s.ageRange}</span>
             </h3>
-            <p>{s.blurb}</p>
+            <p><Emphasis text={s.blurb} /></p>
           </div>
         ))}
       </div>

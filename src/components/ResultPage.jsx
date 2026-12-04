@@ -1,7 +1,7 @@
 import { CheckIcon } from './CurriculumIcons.jsx'
 
 // NOTE: Static demo data. The parent portal is not wired to any backend yet —
-// the lookup form below is presentational only.
+// the report card below is a sample of how it will look.
 const STUDENT = {
   name: 'Muhammad Hamza Tariq',
   father: 'Tariq Mehmood',
@@ -36,14 +36,6 @@ const SUMMARY = [
   { label: 'Position in Class', value: '4th of 38' },
 ]
 
-const CLASSES = [
-  'Play Group', 'Nursery', 'Prep',
-  'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5',
-  'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10',
-]
-
-const TERMS = ['First Term', 'Mid-Term Examination', 'Second Term', 'Annual Examination']
-
 export default function ResultPage() {
   return (
     <section id="result-page" className="parent-page">
@@ -51,9 +43,8 @@ export default function ResultPage() {
         <p className="eyebrow eyebrow--dark">For Parents</p>
         <h2 className="section-title section-title--dark">Student Result</h2>
         <p className="section-sub">
-          Check your child&apos;s term results online &mdash; subject-wise
-          marks, grades and class position, exactly as they appear on the
-          printed report card.
+          Check your child&apos;s results online &mdash; subject-wise marks,
+          grades and class position
         </p>
       </div>
 
@@ -61,33 +52,12 @@ export default function ResultPage() {
         <div className="parent-notice">
           <span className="parent-notice__dot" aria-hidden="true" />
           <p>
-            <strong>Portal coming soon.</strong> Result lookup is being linked
-            with the school office records. The report card below is a sample
-            view to show how it will look.
+            <strong>Portal coming soon.</strong> Each parent will have their
+            separate login
           </p>
         </div>
 
-        <form className="parent-lookup" onSubmit={(e) => e.preventDefault()}>
-          <div className="parent-field">
-            <label htmlFor="result-roll">Roll Number</label>
-            <input id="result-roll" type="text" placeholder="ARQ-2026-0417" autoComplete="off" />
-          </div>
-          <div className="parent-field">
-            <label htmlFor="result-class">Class</label>
-            <select id="result-class" defaultValue="Class 7">
-              {CLASSES.map((c) => <option key={c}>{c}</option>)}
-            </select>
-          </div>
-          <div className="parent-field">
-            <label htmlFor="result-term">Examination</label>
-            <select id="result-term" defaultValue="Mid-Term Examination">
-              {TERMS.map((t) => <option key={t}>{t}</option>)}
-            </select>
-          </div>
-          <button type="submit" className="btn btn--gold parent-lookup__btn">
-            View Result
-          </button>
-        </form>
+        <p className="parent-block-label">How it will look:</p>
 
         <article className="report-card">
           <header className="report-card__head">
@@ -136,9 +106,7 @@ export default function ResultPage() {
                     <td className="num">{s.total}</td>
                     <td className="num">{s.obtained}</td>
                     <td className="num">
-                      <span className={`grade-pill grade-pill--${s.grade === 'A+' ? 'aplus' : s.grade.toLowerCase()}`}>
-                        {s.grade}
-                      </span>
+                      <span className="grade-pill">{s.grade}</span>
                     </td>
                   </tr>
                 ))}
@@ -161,23 +129,6 @@ export default function ResultPage() {
                 <span className="parent-stat__label">{s.label}</span>
               </div>
             ))}
-          </div>
-
-          <div className="report-card__remarks">
-            <p className="parent-block-label">Class Teacher&apos;s Remarks</p>
-            <p>
-              Hamza has worked steadily this term. Mathematics and Islamiyat are
-              strong, and Chemistry needs regular revision at home. Handwriting
-              and class participation have both improved since the first term.
-            </p>
-            <ul className="report-card__signs">
-              {['Class Teacher', 'Section In-charge', 'Principal'].map((role) => (
-                <li key={role}>
-                  <span className="report-card__sign-line" aria-hidden="true" />
-                  <span>{role}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <footer className="report-card__foot">

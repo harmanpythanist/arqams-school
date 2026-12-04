@@ -13,21 +13,25 @@ const GRADES = [
 const FEATURES = [
   {
     title: 'Qualified Teachers',
+    ur: 'قابل اساتذہ',
     text: 'A trained faculty focused on individual attention and steady academic progress.',
     Icon: GraduationCapIcon,
   },
   {
-    title: 'Modern & Islamic Education',
+    title: 'Islamic Education',
+    ur: 'اسلامی تعلیم',
     text: 'National curriculum enriched with Islamiyat, Arabic and everyday values.',
     Icon: OpenBookIcon,
   },
   {
     title: 'Hifz-o-Tajveed',
+    ur: 'حفظ و تجوید',
     text: 'A dedicated track for Quran memorization alongside regular schooling.',
     Icon: CrescentIcon,
   },
   {
     title: 'Character Building',
+    ur: 'کردار سازی',
     text: 'Discipline, courtesy and confidence built through daily practice, not lectures.',
     Icon: ShieldCheckIcon,
   },
@@ -165,7 +169,10 @@ export default function ContactCurriculum() {
 
       <div className="split__col split__col--info">
         <div className="curriculum-panel">
-          <p className="eyebrow eyebrow--gold">Our Curriculum</p>
+          <p className="eyebrow eyebrow--gold">
+            Our Curriculum
+            <span className="eyebrow__ur" lang="ur" dir="rtl">ہمارا نصاب</span>
+          </p>
           <h2 className="section-title section-title--light">
             Learning That Grows With Every Grade
           </h2>
@@ -192,7 +199,10 @@ export default function ContactCurriculum() {
             {FEATURES.map((f) => (
               <div className="feature-card" key={f.title}>
                 <span className="feature-card__icon" aria-hidden="true"><f.Icon /></span>
-                <h3>{f.title}</h3>
+                <h3 className="feature-card__title">
+                  <span>{f.title}</span>
+                  <span className="feature-card__ur" lang="ur" dir="rtl">{f.ur}</span>
+                </h3>
                 <p>{f.text}</p>
               </div>
             ))}

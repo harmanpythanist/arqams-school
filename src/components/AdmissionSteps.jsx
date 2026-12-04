@@ -25,7 +25,7 @@ export default function AdmissionSteps({ onNavigate }) {
     <section id="how-to-join" className="steps">
       <div className="section-head">
         <p className="eyebrow eyebrow--dark">Admissions</p>
-        <h2 className="section-title section-title--dark">How to Join &mdash; in 3 Simple Steps</h2>
+        <h2 className="section-title section-title--dark">Admission &mdash; in 3 Simple Steps</h2>
         <p className="section-sub">
           Joining The Arqam Schools is straightforward. Here is exactly what
           happens, from your first message to your child&apos;s first day.
